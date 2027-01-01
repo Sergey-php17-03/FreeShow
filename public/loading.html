@@ -133,11 +133,20 @@
             <div class="text">
                 <h1>FreeShow</h1>
                 <p class="v">v<span class="version">0.0.0</span></p>
+                <p class="v build-tag"></p>
             </div>
         </main>
 
         <script>
             const { ipcRenderer } = require("electron")
+
+            // optional local build label (written by scripts/preBuild.js from the git-ignored .env)
+            try {
+                const tag = require("fs").readFileSync(require("url").fileURLToPath(new URL("./build/buildTag.txt", location.href)), "utf8").trim()
+                if (tag) document.querySelector(".build-tag").textContent = tag
+            } catch (err) {
+                // no label
+            }
 
             ipcRenderer.send("MAIN", { channel: "VERSION" })
             ipcRenderer.once("MAIN", (e, msg) => {

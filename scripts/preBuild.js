@@ -1,4 +1,4 @@
-const { readdirSync, existsSync, lstatSync, unlinkSync, rmdirSync, readFileSync, writeFileSync, copyFileSync } = require("fs")
+const { readdirSync, existsSync, lstatSync, unlinkSync, rmdirSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } = require("fs")
 const { join } = require("path")
 
 // app build file paths
@@ -55,7 +55,19 @@ function getPdfWorkerFile() {
     }
 }
 
+// optional local build label from the git-ignored .env (VITE_BUILD_TAG), used by public/loading.html
+function writeBuildTag() {
+    const envPath = join(__dirname, "..", ".env")
+    if (!existsSync(envPath)) return
+    const match = readFileSync(envPath, "utf8").match(/^\s*VITE_BUILD_TAG\s*=\s*(.*)$/m)
+    const tag = (match?.[1] || "").trim().replace(/^["']|["']$/g, "")
+    if (!tag) return
+    mkdirSync(buildSveltePath, { recursive: true })
+    writeFileSync(join(buildSveltePath, "buildTag.txt"), tag)
+}
+
 if (process.env.NODE_ENV === "production") generateProdConfigs()
+writeBuildTag()
 getPdfWorkerFile()
 
 // write release build repository info (currently for error reporting checks)

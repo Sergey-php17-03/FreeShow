@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { BUILD_TAG } from "../../utils/buildTag"
     import { activeProfile, os, profiles, special } from "../../stores"
     import { newToast, wait } from "../../utils/common"
     import { translateText } from "../../utils/language"
@@ -48,6 +49,7 @@
 
 <div class="profiles" style="top: {isWindows ? '25px' : '0'};height: {isWindows ? 'calc(100% - 25px)' : '100%'};">
     <h1>FreeShow</h1>
+    {#if BUILD_TAG}<p style="opacity: 0.7;margin-top: -10px;">{BUILD_TAG}</p>{/if}
     <p style="opacity: 0.8;margin-bottom: 20px;"><T id="profile.choose_profile" /></p>
 
     <div class="flex">

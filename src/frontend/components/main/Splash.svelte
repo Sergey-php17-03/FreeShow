@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { BUILD_TAG } from "../../utils/buildTag"
     import { onMount } from "svelte"
     import { activePopup, activeProject, projects, projectView, quickSearchActive, showRecentlyUsedProjects, shows, special, version } from "../../stores"
     import { history } from "../helpers/history"
@@ -49,6 +50,7 @@
 <Center class="context #splash">
     <h1>FreeShow</h1>
     <p style="opacity: 0.7;">v{$version}</p>
+    {#if BUILD_TAG}<p class="build-tag" style="opacity: 0.7;font-size: 0.8em;">{BUILD_TAG}</p>{/if}
     {#if $special.splashText}
         <p style="padding-top: 30px">
             {@html extractLinksAndCleanText($special.splashText)}

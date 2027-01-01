@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { BUILD_TAG } from "../../../utils/buildTag"
     import { activePopup, version } from "../../../stores"
     import T from "../../helpers/T.svelte"
     import Link from "../../inputs/Link.svelte"
@@ -34,6 +35,7 @@
             <T id="about.check_updates" />
         </MaterialButton>
     </p>
+    {#if BUILD_TAG}<p class="build-tag" style="opacity: 0.7;font-size: 0.8em;">{BUILD_TAG}</p>{/if}
 
     <!-- <p>
         <Link url="https://churchapps.org/">ChurchApps</Link>

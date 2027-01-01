@@ -1,5 +1,7 @@
 <script lang="ts">
     import { slide } from "svelte/transition"
+    import { onMount } from "svelte"
+    import { BUILD_TAG, withBuildTag } from "../../utils/buildTag"
     import { activeEdit, activePage, activeProfile, activeProject, activeShow, cloudUsers, dictionary, drawSettings, drawTool, os, outputDisplay, outputs, paintCache, profiles, saved, settingsTab, shows } from "../../stores"
     import { getCloudUsers } from "../../utils/cloudSync"
     import { translateText } from "../../utils/language"
@@ -73,6 +75,10 @@
             else activeEdit.set({ type: "show", slide: 0, items: [], showId: user.activeShow.id })
         }
     }
+
+    onMount(() => {
+        if (BUILD_TAG) document.title = withBuildTag("FreeShow")
+    })
 </script>
 
 {#if users.length}
@@ -101,7 +107,14 @@
             <div class="unsaved" />
         {/if}
         <!-- logo -->
-        <h1 style="align-self: center;width: 100%;padding: 0px 10px;text-align: center;font-size: 1.8em;">FreeShow</h1>
+        {#if BUILD_TAG}
+            <div style="align-self: center;width: 100%;padding: 0px 10px;text-align: center;line-height: 1;">
+                <h1 style="font-size: 1.4em;line-height: 1;">FreeShow</h1>
+                <div style="font-size: 0.6em;opacity: 0.7;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{BUILD_TAG}</div>
+            </div>
+        {:else}
+            <h1 style="align-self: center;width: 100%;padding: 0px 10px;text-align: center;font-size: 1.8em;">FreeShow</h1>
+        {/if}
         <!-- <div class="logo">
             <img style="height: 35px;" src="./import-logos/freeshow.webp" alt="FreeShow-logo" draggable={false} />
             <h1 style="color: var(--text);font-size: 1.7em;">FreeShow</h1>

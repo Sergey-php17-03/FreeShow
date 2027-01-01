@@ -1,5 +1,6 @@
 import { defineConfig } from "vite"
 import { svelte, vitePreprocess } from "@sveltejs/vite-plugin-svelte"
+import { fileURLToPath } from "url"
 
 const production = process.env.NODE_ENV === "production"
 
@@ -18,6 +19,8 @@ export default defineConfig({
         })
     ],
     root: production ? "." : "public",
+    // read .env (git-ignored) from the project root in both dev and production
+    envDir: fileURLToPath(new URL(".", import.meta.url)),
     publicDir: false,
     build: production
         ? {
